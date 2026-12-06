@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareMint by Pharmint</title>
+<meta name="description" content="CareMint connects manufacturers, wholesalers and distributors who can give medicines free with hospitals, charities and care teams who need them. Verified both ways and tracked by batch.">
+<link rel="canonical" href="https://caremint.org/">
+<meta property="og:title" content="CareMint by Pharmint">
+<meta property="og:description" content="Spare medicine stock, sent to the people who need it.">
+<meta property="og:url" content="https://caremint.org/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: two-sided exchange. Mint = stock on offer, amber = need. Listings read like carton labels (mono QTY / EXP line). Left-aligned, ledger feel. */
+:root{--paper:#f3f7f6;--surface:#ffffff;--ink:#10282b;--muted:#566e72;--line:#d3dedc;--give:#0b7d60;--give-soft:#dcf2ea;--on-give:#ffffff;--need:#9a4f0c;--need-soft:#fbe9d3;--crit:#b3261e;--crit-soft:#fbe3e1;--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0c1a1c;--surface:#13272a;--ink:#e5efed;--muted:#93aaa9;--line:#27433f;--give:#4fd1a5;--give-soft:#12382f;--on-give:#06231b;--need:#f0aa62;--need-soft:#3b2a13;--crit:#ff8f86;--crit-soft:#431c19;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0c1a1c;--surface:#13272a;--ink:#e5efed;--muted:#93aaa9;--line:#27433f;--give:#4fd1a5;--give-soft:#12382f;--on-give:#06231b;--need:#f0aa62;--need-soft:#3b2a13;--crit:#ff8f86;--crit-soft:#431c19;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3vw,2rem)}
+p{margin:0}
+a{color:var(--give)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.lede{color:var(--muted);max-width:62ch;margin-top:10px}
+.btn{font:600 .95rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 16px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.give{background:var(--give);border-color:var(--give);color:var(--on-give)}
+.btn.small{padding:6px 11px;font-size:.85rem}
+:focus-visible{outline:3px solid var(--give);outline-offset:2px}
+.pill{font:500 .74rem var(--mono);padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.top{border-bottom:1px solid var(--line);background:var(--surface)}
+.top .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{font:700 1.15rem var(--display);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
+.top nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto;font-size:.93rem}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+</style>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#top"><svg aria-hidden="true" width="26" height="26" viewBox="-1.5 -1.5 28.5 28.5"><polygon points="8,0 16,0 16,8 8,16 0,16 0,8 8,8" style="fill:var(--give);stroke:var(--give)" stroke-width="2.4" stroke-linejoin="round"/><polygon points="18.2,9.8 25.5,9.8 25.5,17.5 17.5,17.5 17.5,25.5 9.8,25.5 9.8,18.2" style="fill:var(--need);stroke:var(--need)" stroke-width="2.4" stroke-linejoin="round"/></svg>CareMint <span style="font:500 .8rem var(--body);color:var(--muted)">by Pharmint</span></a>
+<span class="pill">Pilot</span>
+<nav aria-label="Sections">
+<a href="#board">Needs and stock</a>
+<a href="#submit">Donate or request</a>
+<a href="#how">How it works</a>
+<a href="#trust">For donors</a>
+<a href="#rules">Donation rules</a>
+</nav>
+</div>
+</header>
+<style>
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.5rem)}
+.hero h1 em{font-style:normal;color:var(--give)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.ledger{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px}
+.ledger div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.ledger div:last-child{border-bottom:0}
+.ledger b{font:700 1.9rem var(--display);font-variant-numeric:tabular-nums}
+.ledger span{color:var(--muted);font-size:.93rem}
+.ledger .n-need b{color:var(--need)}.ledger .n-give b{color:var(--give)}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<h1>Spare medicine stock, sent to the people <em>who need it</em>.</h1>
+<p class="lede">Manufacturers, wholesalers and distributors list stock they can give free. Hospitals, charities and patients' care teams ask for what they lack. Pharmint checks both sides, matches them and moves the goods.</p>
+<div class="cta">
+<a class="btn give" href="#submit" data-open="give">Donate stock</a>
+<a class="btn" href="#submit" data-open="ask">Raise a request</a>
+</div>
+</div>
+<div class="ledger" aria-label="Pilot">
+<div style="padding:10px 0 6px"><span style="font:500 .76rem var(--mono);text-transform:uppercase;letter-spacing:.06em">Pilot · now matching our first donations</span></div>
+<div><span>First recipient countries</span><b style="font-size:1.15rem">Tanzania, Nepal</b></div>
+<div><span>Recall notice to recipients</span><b style="font-size:1.15rem">Within 48 hours</b></div>
+<div><span>Every delivery tracked</span><b style="font-size:1.15rem">By batch</b></div>
+<div><span>Founding donors are named first.</span></div>
+<div style="display:none"><b id="n-req"></b><b id="n-don"></b><b id="n-done"></b><i id="pilot"></i></div>
+</div>
+</div>
+</section>
+<style>
+#board{background:var(--surface);border-block:1px solid var(--line)}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:22px 0 8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--paper)}
+.seg button{font:600 .92rem var(--body);border:0;background:transparent;color:var(--muted);padding:9px 15px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.bar input[type=search],.bar select{font:inherit;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);min-width:0}
+.bar input[type=search]{flex:1 1 180px}
+.bar label.chk{font-size:.9rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+#board-note{color:var(--muted);font-size:.9rem;min-height:1.4em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:10px}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:14px 16px;display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--give);min-width:0}
+.card.req{border-left-color:var(--need)}
+.card.closed{opacity:.62}
+.card .pills{display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:1.12rem;overflow-wrap:anywhere}
+.card .label{font:500 .8rem/1.5 var(--mono);background:var(--surface);border:1px dashed var(--line);border-radius:6px;padding:6px 9px;overflow-wrap:anywhere}
+.card .meta{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.card .act{margin-top:auto;padding-top:4px;display:flex;gap:8px;flex-wrap:wrap}
+.pill.ok{color:var(--give);border-color:var(--give);background:var(--give-soft)}
+.pill.warn{color:var(--need);border-color:var(--need);background:var(--need-soft)}
+.pill.crit{color:var(--crit);border-color:var(--crit);background:var(--crit-soft)}
+.admin{border-top:1px dashed var(--line);padding-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.85rem}
+.admin select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.admin .contact{flex-basis:100%;color:var(--muted);overflow-wrap:anywhere}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:26px;color:var(--muted);grid-column:1/-1}
+</style>
+<section id="board">
+<div class="wrap">
+<h2>Needs and available stock</h2>
+<p class="lede">Verified requests and donations appear here as they come in. Contact details stay with Pharmint and are never shown.</p>
+<div class="bar">
+<div class="seg" role="tablist" aria-label="Listing type">
+<button role="tab" id="tab-req" aria-selected="true" type="button">Requests</button>
+<button role="tab" id="tab-don" aria-selected="false" type="button">Available donations</button>
+</div>
+<input type="search" id="f-q" placeholder="Search medicine, city, organisation" aria-label="Search listings">
+<select id="f-country" aria-label="Country"><option value="">All countries</option></select>
+<label class="chk" for="f-closed"><input type="checkbox" id="f-closed"> Show matched, delivered and on hold</label>
+</div>
+<p id="board-note" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+<style>
+.forms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:32px;align-items:start;margin-top:22px}
+form{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+form[hidden]{display:none}
+.f{grid-column:span 6;display:flex;flex-direction:column;gap:5px;min-width:0}
+.f.h{grid-column:span 3}.f.t{grid-column:span 2}
+.f label{font-weight:600;font-size:.88rem}
+.f small{color:var(--muted);font-size:.8rem}
+.f input,.f select,.f textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%;min-width:0}
+.f textarea{min-height:74px;resize:vertical}
+fieldset{grid-column:span 6;border:0;border-top:1px dashed var(--line);margin:4px 0 0;padding:14px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;min-width:0}
+legend{font:500 .78rem var(--mono);color:var(--muted);padding:0 8px 0 0;text-transform:uppercase;letter-spacing:.06em}
+.agree{grid-column:span 6;display:flex;gap:9px;align-items:flex-start;font-size:.9rem}
+.agree input{margin-top:4px}
+.ref{grid-column:span 6;background:var(--give-soft);border-radius:8px;padding:8px 11px;font-size:.9rem;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.ref[hidden]{display:none}
+.msg{grid-column:span 6;border-radius:8px;padding:11px 13px;font-size:.93rem}
+.msg:empty{display:none}
+.msg.err{background:var(--crit-soft);color:var(--crit)}
+.msg.good{background:var(--give-soft)}
+.msg textarea{width:100%;min-height:120px;margin:8px 0;font:.82rem var(--mono);padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tbox{overflow-x:auto;border:1px solid var(--line);border-radius:8px;max-height:380px;overflow-y:auto}
+.tbox table{border-collapse:collapse;width:100%;font-size:.86rem}
+.tbox th,.tbox td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbox th{position:sticky;top:0;background:var(--surface);font:500 .74rem var(--mono);color:var(--muted);text-transform:uppercase}
+.tbox td.n{font-variant-numeric:tabular-nums;text-align:right}
+.tbox tr.bad td{color:var(--muted)}
+.tbox tr.bad td:nth-child(2){color:var(--crit);font-weight:600}
+.tbox tr.short td:nth-child(2){color:var(--need);font-weight:600}
+.tbox tr.good td:nth-child(2){color:var(--give);font-weight:600}
+.side{display:flex;flex-direction:column;gap:14px}
+.side div{border-left:3px solid var(--line);padding:2px 0 2px 14px}
+.side h3{font-size:1rem;margin-bottom:4px}
+.side p{color:var(--muted);font-size:.92rem}
+@media (max-width:860px){.forms{grid-template-columns:1fr}.f.h,.f.t{grid-column:span 6}}
+</style>
+<section id="submit">
+<div class="wrap">
+<h2>Donate stock or raise a request</h2>
+<p class="lede">It takes about two minutes. Fill in the form, send it to Pharmint by WhatsApp in one tap, and we contact you to verify.</p>
+<div class="bar">
+<div class="seg" role="tablist" aria-label="Form">
+<button role="tab" id="ft-give" aria-selected="true" type="button">I want to donate</button>
+<button role="tab" id="ft-bulk" aria-selected="false" type="button">Upload a stock list</button>
+<button role="tab" id="ft-ask" aria-selected="false" type="button">I need medicines</button>
+</div>
+</div>
+<div class="forms">
+<div>
+<form id="form-give" novalidate>
+<div class="ref" id="d-ref" hidden><span id="d-ref-text"></span><button class="btn small" type="button" id="d-ref-clear">Clear</button></div>
+<div class="f h"><label for="d-org">Company name</label><input id="d-org" required maxlength="120" autocomplete="organization"></div>
+<div class="f h"><label for="d-orgtype">You are a</label><select id="d-orgtype"><option>Manufacturer</option><option>Wholesaler</option><option>Distributor</option><option>Pharmacy chain</option><option>Other</option></select></div>
+<fieldset><legend>Stock</legend>
+<div class="f t"><label for="d-product">Medicine (generic name)</label><input id="d-product" required maxlength="120" placeholder="e.g. Amoxicillin"></div>
+<div class="f t"><label for="d-strength">Strength</label><input id="d-strength" maxlength="40" placeholder="500 mg"></div>
+<div class="f t"><label for="d-form">Form</label><select id="d-form"><option>Tablets</option><option>Capsules</option><option>Injection</option><option>Syrup or suspension</option><option>Sachets</option><option>Inhaler</option><option>Cream or ointment</option><option>Device or consumable</option><option>Other</option></select></div>
+<div class="f t"><label for="d-qty">Quantity</label><input id="d-qty" type="number" min="1" step="1" required inputmode="numeric"></div>
+<div class="f t"><label for="d-unit">Unit</label><select id="d-unit"><option>tablets</option><option>capsules</option><option>vials</option><option>bottles</option><option>sachets</option><option>packs</option><option>cartons</option><option>units</option></select></div>
+<div class="f t"><label for="d-exp">Batch expiry</label><input id="d-exp" type="month" required><small>12 months or more is preferred</small></div>
+<div class="f t"><label for="d-batch">Batch number</label><input id="d-batch" required maxlength="40" placeholder="As printed on the pack"></div>
+<div class="f t"><label for="d-storage">Storage</label><select id="d-storage"><option>Ambient, below 30°C</option><option>Cool, 8–15°C</option><option>Cold chain, 2–8°C</option></select></div>
+<div class="f t"><label for="d-freight">Freight</label><select id="d-freight"><option>We pay freight</option><option>Recipient collects or pays</option><option>Need Pharmint's help with freight</option></select></div>
+</fieldset>
+<fieldset><legend>Where it is</legend>
+<div class="f t"><label for="d-city">City</label><input id="d-city" maxlength="60"></div>
+<div class="f t"><label for="d-country">Country</label><input id="d-country" required maxlength="60" autocomplete="country-name"></div>
+<div class="f t"><label for="d-shipto">Can ship to</label><input id="d-shipto" maxlength="120" placeholder="Anywhere"></div>
+<div class="f"><label for="d-notes">Notes (shown publicly)</label><textarea id="d-notes" maxlength="400" placeholder="Pack size, registrations held, anything a recipient should know"></textarea></div>
+</fieldset>
+<fieldset><legend>Your contact · seen by Pharmint only</legend>
+<div class="f h"><label for="d-contact">Your name</label><input id="d-contact" required maxlength="80" autocomplete="name"></div>
+<div class="f h"><label for="d-reach">Phone, WhatsApp or email</label><input id="d-reach" required maxlength="120"></div>
+</fieldset>
+<label class="agree" for="d-ok"><input type="checkbox" id="d-ok" required><span>This stock comes from our own licensed inventory, has been stored as labelled, and is not free samples or returns from patients.</span></label>
+<div class="msg err" id="d-err" role="alert"></div>
+<div class="msg good" id="d-done" aria-live="polite"></div>
+<div class="f"><button class="btn give" type="submit" style="justify-content:center">Review and send</button></div>
+</form>
+<form id="form-bulk" novalidate hidden>
+<div class="f"><strong>List many items in one go</strong><small>Enter your company details once, then add your stock rows from a sheet.</small></div>
+<div class="f h"><label for="b-org">Company name</label><input id="b-org" required maxlength="120" autocomplete="organization"></div>
+<div class="f h"><label for="b-orgtype">You are a</label><select id="b-orgtype"><option>Manufacturer</option><option>Wholesaler</option><option>Distributor</option><option>Pharmacy chain</option><option>Other</option></select></div>
+<div class="f t"><label for="b-city">City</label><input id="b-city" maxlength="60"></div>
+<div class="f t"><label for="b-country">Country</label><input id="b-country" required maxlength="60" autocomplete="country-name"></div>
+<div class="f t"><label for="b-shipto">Can ship to</label><input id="b-shipto" maxlength="120" placeholder="Anywhere"></div>
+<div class="f"><label for="b-freight">Freight</label><select id="b-freight"><option>We pay freight</option><option>Recipient collects or pays</option><option>Need Pharmint's help with freight</option></select></div>
+<fieldset><legend>Stock list</legend>
+<div class="f"><div class="tools"><button class="btn small" type="button" id="b-tpl">Download template</button><button class="btn small" type="button" id="b-copy">Copy column headings</button></div>
+<small>Columns, in this order: Generic name · Strength · Form · Quantity · Unit · Batch no. · Expiry (MM/YYYY) · Storage · Pack size. Batch number is required on every row. Your own sheet works too if its first row has headings like these.</small><small id="b-tplnote" aria-live="polite"></small></div>
+<div class="f"><label for="b-file">Upload Excel or CSV</label><input id="b-file" type="file" accept=".xlsx,.xls,.csv"></div>
+<div class="f"><label for="b-paste">Or paste rows copied from your sheet</label><textarea id="b-paste" placeholder="Amoxicillin	500 mg	Capsules	120000	capsules	AX2291	09/2028	Ambient	10x10"></textarea></div>
+<div class="f"><button class="btn" type="button" id="b-check" style="justify-content:center">Check pasted rows</button></div>
+<div class="f" id="b-result" hidden><strong id="b-sum"></strong><div class="tbox"><table><thead><tr><th>Row</th><th>Check</th><th>Medicine</th><th>Qty</th><th>Batch</th><th>Expiry</th><th>Storage</th></tr></thead><tbody id="b-rows"></tbody></table></div><small>Rows that cannot be listed are left out. Fix them in your sheet and upload again if you want them included.</small></div>
+</fieldset>
+<fieldset><legend>Your contact · seen by Pharmint only</legend>
+<div class="f h"><label for="b-contact">Your name</label><input id="b-contact" required maxlength="80" autocomplete="name"></div>
+<div class="f h"><label for="b-reach">Phone, WhatsApp or email</label><input id="b-reach" required maxlength="120"></div>
+</fieldset>
+<label class="agree" for="b-ok"><input type="checkbox" id="b-ok" required><span>All listed stock comes from our own licensed inventory, has been stored as labelled, and is not free samples or returns from patients.</span></label>
+<div class="msg err" id="b-err" role="alert"></div>
+<div class="msg good" id="b-done" aria-live="polite"></div>
+<div class="f"><button class="btn give" type="submit" id="b-submit" style="justify-content:center">List ready items</button></div>
+</form>
+<form id="form-ask" novalidate hidden>
+<div class="ref" id="r-ref" hidden><span id="r-ref-text"></span><button class="btn small" type="button" id="r-ref-clear">Clear</button></div>
+<div class="f h"><label for="r-type">You are</label><select id="r-type"><option>Hospital or clinic</option><option>NGO or charity</option><option>Pharmacy</option><option>Patient or family</option></select></div>
+<div class="f h"><label for="r-org" id="r-org-label">Organisation name</label><input id="r-org" required maxlength="120"><small id="r-org-hint"></small></div>
+<fieldset><legend>What you need</legend>
+<div class="f t"><label for="r-product">Medicine (generic name)</label><input id="r-product" required maxlength="120" placeholder="e.g. Ceftriaxone"></div>
+<div class="f t"><label for="r-strength">Strength</label><input id="r-strength" maxlength="40" placeholder="1 g"></div>
+<div class="f t"><label for="r-form">Form</label><select id="r-form"><option>Tablets</option><option>Capsules</option><option>Injection</option><option>Syrup or suspension</option><option>Sachets</option><option>Inhaler</option><option>Cream or ointment</option><option>Device or consumable</option><option>Other</option></select></div>
+<div class="f t"><label for="r-qty">Quantity</label><input id="r-qty" type="number" min="1" step="1" required inputmode="numeric"></div>
+<div class="f t"><label for="r-unit">Unit</label><select id="r-unit"><option>tablets</option><option>capsules</option><option>vials</option><option>bottles</option><option>sachets</option><option>packs</option><option>cartons</option><option>units</option></select></div>
+<div class="f t"><label for="r-urgency">How soon</label><select id="r-urgency"><option value="critical">Critical, within 7 days</option><option value="soon" selected>Within 30 days</option><option value="ongoing">Ongoing need</option></select></div>
+</fieldset>
+<fieldset><legend>Where it goes</legend>
+<div class="f h"><label for="r-city">City</label><input id="r-city" maxlength="60"></div>
+<div class="f h"><label for="r-country">Country</label><input id="r-country" required maxlength="60" autocomplete="country-name"></div>
+<div class="f"><label for="r-notes">Why it is needed (shown publicly)</label><textarea id="r-notes" maxlength="400" placeholder="e.g. Paediatric ward stock-out since November. Do not include patient names or diagnoses."></textarea></div>
+</fieldset>
+<fieldset><legend>Your contact · seen by Pharmint only</legend>
+<div class="f h"><label for="r-contact">Your name</label><input id="r-contact" required maxlength="80" autocomplete="name"></div>
+<div class="f h"><label for="r-reach">Phone, WhatsApp or email</label><input id="r-reach" required maxlength="120"></div>
+</fieldset>
+<label class="agree" for="r-ok"><input type="checkbox" id="r-ok" required><span>The medicines will be given free to patients. For prescription medicines, a valid prescription or facility order exists.</span></label>
+<label class="agree" for="r-ok2"><input type="checkbox" id="r-ok2" required><span>We will not resell or re-export donated medicines, will store them as labelled, and will quarantine and report on any batch that the donor or Pharmint recalls.</span></label>
+<div class="msg err" id="r-err" role="alert"></div>
+<div class="msg good" id="r-done" aria-live="polite"></div>
+<div class="f"><button class="btn give" type="submit" style="justify-content:center">Review and send</button></div>
+</form>
+</div>
+<aside class="side">
+<div><h3>What happens next</h3><p>Your details reach Pharmint by WhatsApp. We check your licence or facility registration, list it here as Verified and start matching.</p></div>
+<div><h3>Patients and families</h3><p>Medicines for one patient go to the treating hospital or a licensed pharmacy, not to a home address. Name that facility in the form.</p></div>
+<div><h3>Many items to give?</h3><p>Use Upload a stock list. Each row is checked for expiry and listed separately, and Pharmint verifies your company once.</p></div>
+<div><h3>Not accepted</h3><p>Controlled medicines, expired stock, free samples and anything returned by patients.</p></div>
+<div><h3>Prefer to talk?</h3><p>WhatsApp or call Pharmint on <a href="https://wa.me/6580571511">+65 8057 1511</a>.</p></div>
+</aside>
+</div>
+</div>
+</section>
+<style>
+#how{background:var(--surface);border-block:1px solid var(--line)}
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:12px}
+.steps li::before{content:"0" counter(s);font:500 .8rem var(--mono);color:var(--muted)}
+.steps h3{font-size:1.08rem;margin:4px 0 6px}
+.steps p{color:var(--muted);font-size:.93rem}
+</style>
+<section id="how">
+<div class="wrap">
+<h2>How it works</h2>
+<ol class="steps">
+<li><h3>List or request</h3><p>A donor lists stock with batch expiry and storage. A hospital, charity or care team lists what it lacks and how soon.</p></li>
+<li><h3>Pharmint verifies</h3><p>Donors: manufacturing or wholesale licence, batch certificate, storage record. Recipients: facility registration and a named responsible pharmacist or doctor.</p></li>
+<li><h3>Match and paperwork</h3><p>The recipient confirms in writing that it wants the exact product, quantity and expiry. Pharmint prepares the donation certificate and import documents.</p></li>
+<li><h3>Ship and confirm</h3><p>Goods move under the right storage conditions. The recipient signs for receipt, and the donor gets proof of delivery for its records.</p></li>
+</ol>
+</div>
+</section>
+<style>
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:26px}
+.trust div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.trust span{font:500 .76rem var(--mono);color:var(--give);text-transform:uppercase;letter-spacing:.06em}
+.trust h3{font-size:1.08rem}
+.trust p{color:var(--muted);font-size:.93rem}
+</style>
+<section id="trust">
+<div class="wrap">
+<h2>What donors can count on</h2>
+<p class="lede">Your name and your batch number stay on the pack after you give it away. These four commitments apply to every donation.</p>
+<div class="trust">
+<div><span>Traceability</span><h3>Tracked by batch to the facility</h3><p>Every donation is recorded by batch number from your warehouse to the named receiving hospital, clinic or pharmacy. Tracking is at facility level, not to individual patients.</p></div>
+<div><span>Proof</span><h3>Signed proof of delivery</h3><p>The recipient signs for the goods and confirms how they are stored. You get that record for your files.</p></div>
+<div><span>Terms</span><h3>No resale, no re-export</h3><p>Before anything ships, the recipient agrees in writing that donated stock is given free to patients and is never sold or moved on.</p></div>
+<div><span>Recall</span><h3>Recall support</h3><p>If you recall a batch, tell Pharmint. We notify every facility that received it within 48 hours and report back what was quarantined and what had already been used.</p></div>
+</div>
+<form id="form-recall" novalidate style="margin-top:22px">
+<div class="f"><strong>Report a recall</strong><small>For donors. Tell Pharmint about a recalled batch and we will trace where it went. You will not see recipient details here; Pharmint reports back to you.</small></div>
+<div class="f t"><label for="k-org">Company name</label><input id="k-org" required maxlength="120" autocomplete="organization"></div>
+<div class="f t"><label for="k-batch">Batch number</label><input id="k-batch" required maxlength="40"></div>
+<div class="f t"><label for="k-product">Medicine (optional)</label><input id="k-product" maxlength="120"></div>
+<div class="f t"><label for="k-reason">Reason</label><select id="k-reason"><option>Quality defect</option><option>Labelling or packaging error</option><option>Regulator's instruction</option><option>Other</option></select></div>
+<div class="f t"><label for="k-contact">Your name</label><input id="k-contact" required maxlength="80" autocomplete="name"></div>
+<div class="f t"><label for="k-reach">Phone, WhatsApp or email</label><input id="k-reach" required maxlength="120"></div>
+<div class="f"><label for="k-details">Details</label><textarea id="k-details" maxlength="600" placeholder="What is wrong with the batch and what recipients should do with it"></textarea></div>
+<div class="msg err" id="k-err" role="alert"></div>
+<div class="msg good" id="k-done" aria-live="polite"></div>
+<div class="f"><button class="btn" type="submit" style="justify-content:center">Report this recall</button></div>
+</form>
+</div>
+</section>
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px;margin-top:24px}
+.rules ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.rules li{padding-left:22px;position:relative;max-width:60ch}
+.rules li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--give)}
+.rules .no li::before{background:var(--crit)}
+.rules h3{font-size:1.15rem}
+.src{color:var(--muted);font-size:.88rem;margin-top:22px;max-width:70ch}
+</style>
+<section id="rules">
+<div class="wrap">
+<h2>Donation rules</h2>
+<p class="lede">A donation that nobody asked for, or that arrives close to expiry, costs the recipient money to store and destroy. These rules follow the WHO Guidelines for Medicine Donations.</p>
+<div class="rules">
+<div><h3>Every donation must</h3><ul>
+<li>Answer a need the recipient has stated, in a quantity it agreed to.</li>
+<li>Have at least 12 months of shelf life left on arrival. Shorter-dated stock moves only to a named facility that confirms it can use it before expiry.</li>
+<li>Come from a quality-assured source and be allowed for use in the recipient country.</li>
+<li>Be labelled in a language health staff there can read, with generic name, strength, batch and expiry.</li>
+<li>Reach patients free of charge.</li>
+</ul></div>
+<div class="no"><h3>CareMint does not handle</h3><ul>
+<li>Free samples, or medicines once issued to a patient and returned.</li>
+<li>Expired stock, or stock with under 3 months left.</li>
+<li>Controlled medicines such as opioids and benzodiazepines.</li>
+<li>Cold-chain products without a validated cold-chain route to the recipient.</li>
+<li>Delivery to a patient's home. Individual requests go through a hospital or licensed pharmacy.</li>
+</ul></div>
+</div>
+<p class="src">Source: World Health Organization, <a href="https://www.who.int/publications/i/item/9789241501989">Guidelines for medicine donations, revised 2010</a>. The 3-month floor and the controlled-medicines exclusion are CareMint's own proposed rules. National law in the donor and recipient countries applies on top.</p>
+</div>
+</section>
+<style>
+footer{border-top:1px solid var(--line);background:var(--surface);padding:28px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<footer>
+<div class="wrap">
+<span>CareMint is run by Pharmint Pte. Ltd., Singapore.</span>
+<span>WhatsApp or call +65 8057 1511 · <a href="https://pharmint.net/">pharmint.net</a></span>
+<span>This site does not store what you type. Your details reach Pharmint only when you send them by WhatsApp.</span>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function h(tag,attrs){var e=document.createElement(tag),k,v,i,c;if(attrs)for(k in attrs){v=attrs[k];if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v)}for(i=2;i<arguments.length;i++){c=arguments[i];if(c==null||c===false)continue;if(Array.isArray(c))c.forEach(function(x){if(x!=null&&x!==false)e.append(x.nodeType?x:document.createTextNode(String(x)))});else e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+var S={don:[],req:[],tab:"req",q:"",country:"",closed:false,db:null,user:null,uid:null,admin:false,canWrite:null,got:{don:false,req:false},dead:false,contacts:{},refD:null,refR:null};
+var COL={don:"donations",req:"requests"};
+var URG={critical:["Critical · 7 days","crit"],soon:["Within 30 days","warn"],ongoing:["Ongoing need",""]};
+var CONTROLLED=/\b(morphine|fentanyl|pethidine|oxycodone|codeine|tramadol|tapentadol|ketamine|methadone|buprenorphine|diazepam|alprazolam|lorazepam|clonazepam|midazolam|zolpidem|phenobarbit\w*)\b/i;
+function monthsLeft(exp){if(!/^\d{4}-\d{2}$/.test(exp||""))return null;var p=exp.split("-"),n=new Date();return (Number(p[0])-n.getFullYear())*12+(Number(p[1])-(n.getMonth()+1))}
+function fmtExp(exp){return /^\d{4}-\d{2}$/.test(exp||"")?exp.slice(5)+"/"+exp.slice(0,4):"n/a"}
+function num(n){n=Number(n);return isFinite(n)?n.toLocaleString("en"):"?"}
+function str(v){return v==null?"":String(v)}
+function title(x){return [str(x.product),str(x.strength),str(x.form).toLowerCase()].filter(Boolean).join(" ")}
+function place(x){return [str(x.city),str(x.country)].filter(Boolean).join(", ")}
+function open(x){return !x.status||x.status==="open"}
+function card(kind,x){
+var pills=[],ml,u;
+pills.push(h("span",{class:"pill"+(x.verified?" ok":""),text:x.verified?"Verified":"Unverified"}));
+if(x.example)pills.push(h("span",{class:"pill",text:"Example"}));
+if(kind==="req"){u=URG[x.urgency]||URG.soon;pills.push(h("span",{class:"pill "+u[1],text:u[0]}))}
+else{ml=monthsLeft(x.exp);if(ml!=null)pills.push(h("span",{class:"pill"+(ml<12?" warn":""),text:ml<12?"Short-dated · "+ml+" mo":ml+" mo shelf life"}))}
+if(x.status==="hold")pills.push(h("span",{class:"pill crit",text:"On hold · recall check"}));else if(!open(x))pills.push(h("span",{class:"pill ok",text:x.status==="delivered"?"Delivered":"Matched"}));
+var label=kind==="req"
+?"NEED "+num(x.qty)+" "+str(x.unit)
+:"QTY "+num(x.qty)+" "+str(x.unit)+" · EXP "+fmtExp(x.exp)+" · "+str(x.storage)+(x.batchNo?" · BATCH "+str(x.batchNo):"")+(x.pack?" · PACK "+str(x.pack):"");
+var who=kind==="req"&&x.requesterType==="Patient or family"?"Patient, via "+str(x.org):[str(x.org),str(kind==="req"?x.requesterType:x.orgType)].filter(Boolean).join(" · ");
+var meta=[who,place(x)].filter(Boolean).join(" · ");
+var extra=kind==="don"?[x.shipTo?"Ships to: "+x.shipTo:"",str(x.freight)].filter(Boolean).join(" · "):"";
+var el=h("article",{class:"card "+kind+(open(x)?"":" closed")},
+h("div",{class:"pills"},pills),
+h("h3",{text:title(x)}),
+h("div",{class:"label",text:label}),
+h("div",{class:"meta",text:meta}),
+extra?h("div",{class:"meta",text:extra}):null,
+x.refText?h("div",{class:"meta",text:(kind==="don"?"Offered for: ":"Asking for: ")+x.refText}):null,
+x.notes?h("p",{text:str(x.notes),style:"font-size:.93rem;overflow-wrap:anywhere"}):null);
+if(open(x))el.append(h("div",{class:"act"},h("button",{class:"btn small"+(kind==="req"?" give":""),type:"button",onclick:function(){link(kind,x)},text:kind==="req"?"I can supply this":"Request this stock"})));
+if(S.admin)el.append(adminRow(kind,x));
+return el;
+}
+function adminRow(kind,x){
+var sel=h("select",{"aria-label":"Status"},["open","matched","delivered","hold"].map(function(s){return h("option",{value:s,selected:(x.status||"open")===s,text:s==="hold"?"On hold":s[0].toUpperCase()+s.slice(1)})}));
+sel.addEventListener("change",function(){patch(kind,x.id,{status:sel.value})});
+var out=h("div",{class:"contact"});
+var del=h("button",{class:"btn small",type:"button",text:"Remove"});
+del.addEventListener("click",function(){if(del.dataset.sure){S.db.doc(COL[kind]+"/"+x.id).delete().catch(fail)}else{del.dataset.sure="1";del.textContent="Click again to remove";setTimeout(function(){delete del.dataset.sure;del.textContent="Remove"},4000)}});
+return h("div",{class:"admin"},
+h("span",{class:"pill",text:"Pharmint only"}),
+h("button",{class:"btn small",type:"button",text:x.verified?"Unverify":"Mark verified",onclick:function(){patch(kind,x.id,{verified:!x.verified})}}),
+sel,
+h("button",{class:"btn small",type:"button",text:"Show contact",onclick:function(){showContact(x,out)}}),
+kind==="don"?h("button",{class:"btn small",type:"button",text:"Record delivery",onclick:function(){startDelivery(x.id)}}):null,
+x.sub?h("button",{class:"btn small",type:"button",text:"Verify whole submission",onclick:function(){verifySub(x.sub)}}):null,
+del,out);
+}
+function verifySub(sub){var list=S.don.filter(function(d){return d.sub===sub&&!d.verified}),p=Promise.resolve();list.forEach(function(d){p=p.then(function(){return S.db.doc("donations/"+d.id).update({verified:true})})});p.catch(fail)}
+function patch(kind,id,data){if(S.db)S.db.doc(COL[kind]+"/"+id).update(data).catch(fail)}
+function fail(e){$("board-note").textContent="That change was not saved"+(e&&e.code?" ("+e.code+")":"")+". Try again."}
+function showContact(x,out){
+if(!x.by){out.textContent="No contact saved for this listing.";return}
+out.textContent="Loading contact…";
+S.db.doc("contacts/"+x.by).get().then(function(s){var c=s.exists&&(s.data()[x.id]||(x.sub&&s.data()[x.sub]));out.textContent=c?str(c.name)+" · "+str(c.reach):"No contact saved for this listing."}).catch(function(){out.textContent="Contact could not be loaded."});
+}
+function render(){
+var all=S.tab==="req"?S.req:S.don,q=S.q.trim().toLowerCase();
+var list=all.filter(function(x){
+if(!S.closed&&!open(x))return false;
+if(S.country&&str(x.country)!==S.country)return false;
+if(q&&[x.product,x.strength,x.form,x.org,x.city,x.country,x.notes].map(str).join(" ").toLowerCase().indexOf(q)<0)return false;
+return true});
+var g=$("grid");g.textContent="";
+if(!list.length){
+g.append(h("div",{class:"empty",text:!S.got[S.tab]&&!S.dead?"Loading…":all.length?"Nothing matches these filters.":S.tab==="req"?"No open requests yet. Raise the first one below.":"No donations listed yet. List the first one below."}));
+}else list.forEach(function(x){g.append(card(S.tab,x))});
+if(S.got.req)$("n-req").textContent=S.req.filter(open).length;
+if(S.got.don)$("n-don").textContent=S.don.filter(open).length;
+if(S.got.req&&S.got.don)$("n-done").textContent=S.req.concat(S.don).filter(function(x){return x.status==="matched"||x.status==="delivered"}).length;
+var set={};S.req.concat(S.don).forEach(function(x){if(x.country)set[str(x.country)]=1});
+var names=Object.keys(set).sort(),sel=$("f-country"),sig=names.join("|");
+if(sel.dataset.sig!==sig){sel.dataset.sig=sig;sel.textContent="";sel.append(h("option",{value:"",text:"All countries"}));names.forEach(function(n){sel.append(h("option",{value:n,text:n,selected:n===S.country}))});if(names.indexOf(S.country)<0){S.country="";}}
+}
+function setTab(t){S.tab=t;$("tab-req").setAttribute("aria-selected",t==="req");$("tab-don").setAttribute("aria-selected",t==="don");render()}
+function setForm(f){["give","bulk","ask"].forEach(function(k){$("ft-"+k).setAttribute("aria-selected",f===k);$("form-"+k).hidden=f!==k})}
+function link(kind,x){
+var txt=title(x)+(place(x)?" ("+place(x)+")":"");
+if(kind==="req"){setForm("give");S.refD={id:x.id,text:txt};$("d-product").value=str(x.product);$("d-strength").value=str(x.strength);pick("d-form",x.form);$("d-ref-text").textContent="Offering against request: "+txt;$("d-ref").hidden=false}
+else{setForm("ask");S.refR={id:x.id,text:txt};$("r-product").value=str(x.product);$("r-strength").value=str(x.strength);pick("r-form",x.form);pick("r-unit",x.unit);$("r-ref-text").textContent="Asking for listed stock: "+txt;$("r-ref").hidden=false}
+$("submit").scrollIntoView();
+}
+function pick(id,v){var s=$(id),i;for(i=0;i<s.options.length;i++)if(s.options[i].value===v||s.options[i].text===v){s.selectedIndex=i;return}}
+function val(id){return $(id).value.trim()}
+function summary(kind,d,c){
+var L=[kind==="don"?"CAREMINT – DONATION OFFER":"CAREMINT – REQUEST"];
+L.push("Product: "+title(d),"Quantity: "+num(d.qty)+" "+d.unit);
+if(kind==="don")L.push("Batch: "+str(d.batchNo),"Expiry: "+fmtExp(d.exp),"Storage: "+d.storage,"Freight: "+d.freight,"Ships to: "+(d.shipTo||"Anywhere"),"From: "+d.org+" ("+d.orgType+")");
+else L.push("Urgency: "+(URG[d.urgency]||URG.soon)[0],"From: "+d.org+" ("+d.requesterType+")");
+L.push("Location: "+place(d));if(d.refText)L.push("Reference: "+d.refText);if(d.notes)L.push("Notes: "+d.notes);
+L.push("Contact: "+c.name+" · "+c.reach);return L.join("\n");
+}
+function fallback(kind,d,c,box,why){
+box.textContent="";
+var ta=h("textarea",{readonly:true,"aria-label":"Your details"});ta.value=summary(kind,d,c);
+var b=h("button",{class:"btn small",type:"button",text:"Copy details"});
+b.addEventListener("click",function(){try{navigator.clipboard.writeText(ta.value).then(function(){b.textContent="Copied"},function(){ta.select()})}catch(e){ta.select()}});
+box.append(h("strong",{text:why}),h("div",{text:"Tap Send on WhatsApp, or copy the details and message +65 8057 1511. We reply to verify and then list it."}),ta,
+h("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},b,h("a",{class:"btn small give",href:"https://wa.me/6580571511?text="+encodeURIComponent(ta.value),text:"Send on WhatsApp"})));
+}
+function save(kind,d,c,form,box){
+var btn=form.querySelector("button[type=submit]"),label=btn.textContent;
+if(!S.db||S.canWrite===false){fallback(kind,d,c,box,"Your details are ready. Send them to Pharmint to finish.");return}
+btn.disabled=true;btn.textContent="Saving…";
+var ref=S.db.collection(COL[kind]).doc();d.by=S.uid||null;
+ref.set(d).then(function(){
+var p=Promise.resolve(true);
+if(S.uid){var cd=S.db.doc("contacts/"+S.uid),one={};one[ref.id]=c;p=cd.get().then(function(s){return s.exists?cd.update(one):cd.set(one)}).then(function(){return true},function(){return false})}
+else p=Promise.resolve(false);
+return p.then(function(ok){
+form.reset();if(kind==="don"){S.refD=null;$("d-ref").hidden=true}else{S.refR=null;$("r-ref").hidden=true;typeHint()}
+if(ok){box.textContent="";box.append(h("strong",{text:kind==="don"?"Donation listed. ":"Request raised. "}),"It shows as Unverified until Pharmint has checked it. We will contact you on the details you gave.")}
+else fallback(kind,d,c,box,"Your listing is on the board, but your contact details were not saved.");
+setTab(kind);
+});
+}).catch(function(e){if(e&&e.code==="invalid_argument")S.canWrite=false;fallback(kind,d,c,box,"This preview could not save your listing.")})
+.then(function(){btn.disabled=false;btn.textContent=label});
+}
+function check(form,err,product){
+err.textContent="";
+if(!form.checkValidity()){var bad=form.querySelector(":invalid");err.textContent="Fill in every required field"+(bad&&bad.labels&&bad.labels[0]?": "+bad.labels[0].textContent.trim().slice(0,60):"")+".";if(bad)bad.focus();return false}
+if(CONTROLLED.test(product)){err.textContent="Controlled medicines cannot be listed here. Contact Pharmint directly on +65 8057 1511.";return false}
+return true;
+}
+$("form-give").addEventListener("submit",function(ev){
+ev.preventDefault();var f=ev.target,err=$("d-err");$("d-done").textContent="";
+if(!check(f,err,val("d-product")))return;
+var ml=monthsLeft(val("d-exp"));
+if(ml==null){err.textContent="Enter the batch expiry as a month and year.";return}
+if(ml<3){err.textContent=ml<0?"This batch has expired and cannot be donated.":"Stock with under 3 months of shelf life cannot be listed.";return}
+var d={org:val("d-org"),orgType:val("d-orgtype"),product:val("d-product"),strength:val("d-strength"),form:val("d-form"),qty:Number(val("d-qty")),unit:val("d-unit"),exp:val("d-exp"),batchNo:val("d-batch"),storage:val("d-storage"),freight:val("d-freight"),city:val("d-city"),country:val("d-country"),shipTo:val("d-shipto")||"Anywhere",notes:val("d-notes"),status:"open",verified:false,at:new Date().toISOString()};
+if(S.refD){d.refId=S.refD.id;d.refText=S.refD.text}
+save("don",d,{name:val("d-contact"),reach:val("d-reach")},f,$("d-done"));
+});
+$("form-ask").addEventListener("submit",function(ev){
+ev.preventDefault();var f=ev.target,err=$("r-err");$("r-done").textContent="";
+if(!check(f,err,val("r-product")))return;
+var d={org:val("r-org"),requesterType:val("r-type"),product:val("r-product"),strength:val("r-strength"),form:val("r-form"),qty:Number(val("r-qty")),unit:val("r-unit"),urgency:val("r-urgency"),city:val("r-city"),country:val("r-country"),notes:val("r-notes"),status:"open",verified:false,at:new Date().toISOString()};
+if(S.refR){d.refId=S.refR.id;d.refText=S.refR.text}
+save("req",d,{name:val("r-contact"),reach:val("r-reach")},f,$("r-done"));
+});
+function typeHint(){var p=$("r-type").value==="Patient or family";$("r-org-label").textContent=p?"Treating hospital or clinic":"Organisation name";$("r-org-hint").textContent=p?"The medicine is sent here, not to a home address.":""}
+$("r-type").addEventListener("change",typeHint);
+$("d-ref-clear").addEventListener("click",function(){S.refD=null;$("d-ref").hidden=true});
+$("r-ref-clear").addEventListener("click",function(){S.refR=null;$("r-ref").hidden=true});
+$("tab-req").addEventListener("click",function(){setTab("req")});
+$("tab-don").addEventListener("click",function(){setTab("don")});
+$("ft-give").addEventListener("click",function(){setForm("give")});
+$("ft-ask").addEventListener("click",function(){setForm("ask")});
+$("ft-bulk").addEventListener("click",function(){setForm("bulk")});
+$("f-q").addEventListener("input",function(e){S.q=e.target.value;render()});
+$("f-country").addEventListener("change",function(e){S.country=e.target.value;render()});
+$("f-closed").addEventListener("change",function(e){S.closed=e.target.checked;render()});
+document.querySelectorAll("[data-open]").forEach(function(a){a.addEventListener("click",function(){setForm(a.dataset.open)})});
+/* ---- stock list upload ---- */
+var B={rows:[]};
+var COLS=["Generic name","Strength","Form","Quantity","Unit","Batch no.","Expiry (MM/YYYY)","Storage","Pack size"];
+var KEYS=["product","strength","form","qty","unit","batchNo","exp","storage","pack"];
+var HEAD=[/name|product|generic|item|medicine|description/i,/strength|dose/i,/form|dosage/i,/qty|quantity|stock/i,/unit|uom/i,/batch|lot/i,/exp/i,/stor|temp/i,/pack/i];
+var MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function ym(y,m){y=Number(y);m=Number(m);if(y<100)y+=2000;if(!(m>=1&&m<=12)||y<2000||y>2100)return null;return y+"-"+(m<10?"0":"")+m}
+function parseExp(v){
+if(v instanceof Date)return isNaN(v)?null:ym(v.getFullYear(),v.getMonth()+1);
+var s=str(v).trim(),m,k;
+if((m=s.match(/^(\d{4})[-\/.](\d{1,2})(?:[-\/.]\d{1,2})?$/)))return ym(m[1],m[2]);
+if((m=s.match(/^(\d{1,2})[-\/.](\d{2}|\d{4})$/)))return ym(m[2],m[1]);
+if((m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2}|\d{4})$/)))return ym(m[3],Number(m[2])>12?m[1]:m[2]);
+if((m=s.match(/^(?:\d{1,2}[-\s])?([A-Za-z]{3})[A-Za-z]*[-\s.,\/]*(\d{2}|\d{4})$/))){k=MON[m[1].toLowerCase()];if(k)return ym(m[2],k)}
+return null;
+}
+function storageOf(v){var s=str(v).toLowerCase();if(/2\s*(-|–|to)\s*8|cold|fridge|refriger/.test(s))return "Cold chain, 2–8°C";if(/8\s*(-|–|to)\s*15|cool/.test(s))return "Cool, 8–15°C";return "Ambient, below 30°C"}
+function gridFromText(t){var tab=t.indexOf("\t")>=0;return t.split(/\r?\n/).map(function(l){return tab?l.split("\t"):l.split(",")})}
+function loadGrid(grid){
+grid=grid.filter(function(r){return r&&r.some(function(c){return str(c).trim()!==""})});
+var map=KEYS.map(function(_,i){return i}),first=grid[0]||[],used={},hit=0,found=[];
+KEYS.forEach(function(_,i){var j;for(j=0;j<first.length;j++){if(!used[j]&&typeof first[j]==="string"&&HEAD[i].test(first[j])){used[j]=1;found[i]=j;hit++;return}}found[i]=-1});
+if(hit>=3&&found[0]>=0){map=found;grid=grid.slice(1)}
+var over=grid.length>200;grid=grid.slice(0,200);
+B.rows=grid.map(function(r,n){
+var o={},why="",ml=null;
+KEYS.forEach(function(k,i){var v=map[i]>=0?r[map[i]]:"";o[k]=k==="exp"?v:str(v).trim().slice(0,120)});
+o.expRaw=o.exp instanceof Date?"":str(o.exp);o.exp=parseExp(o.exp);
+o.qty=Number(String(o.qty).replace(/[,\s]/g,""));o.storage=storageOf(o.storage);o.unit=o.unit||"units";
+if(!o.product)why="No medicine name";
+else if(CONTROLLED.test(o.product))why="Controlled medicine";
+else if(!(o.qty>0))why="Quantity missing";
+else if(!o.batchNo)why="Batch number missing";
+else if(!o.exp)why="Expiry not readable"+(o.expRaw?": "+o.expRaw.slice(0,16):"");
+else{ml=monthsLeft(o.exp);if(ml<0)why="Expired";else if(ml<3)why="Under 3 months left"}
+o.n=n+1;o.ok=!why;o.short=o.ok&&ml<12;o.note=why||(o.short?"Short-dated · "+ml+" mo":"Ready");
+return o});
+showRows(over);
+}
+function showRows(over){
+var tb=$("b-rows"),ok=0,sh=0;tb.textContent="";
+B.rows.forEach(function(o){if(o.ok)ok++;if(o.short)sh++;
+tb.append(h("tr",{class:o.ok?(o.short?"short":"good"):"bad"},h("td",{class:"n",text:o.n}),h("td",{text:o.note}),h("td",{text:[o.product,o.strength,o.form].filter(Boolean).join(" ")||"–"}),h("td",{class:"n",text:o.qty>0?num(o.qty)+" "+o.unit:"–"}),h("td",{text:o.batchNo||"–"}),h("td",{text:o.exp?fmtExp(o.exp):"–"}),h("td",{text:o.storage.split(",")[0]})))});
+$("b-result").hidden=!B.rows.length;
+$("b-sum").textContent=ok+" ready to list"+(sh?" ("+sh+" short-dated)":"")+(B.rows.length-ok?", "+(B.rows.length-ok)+" cannot be listed":"")+(over?". Only the first 200 rows were read":"")+".";
+$("b-submit").textContent=ok?"List "+ok+" ready item"+(ok>1?"s":""):"List ready items";
+$("b-err").textContent=B.rows.length?"":"No rows found. Check that the sheet has one item per row.";
+}
+$("b-file").addEventListener("change",function(e){
+var f=e.target.files&&e.target.files[0];if(!f)return;$("b-err").textContent="";
+if(typeof XLSX==="undefined"){$("b-err").textContent="File reading is not available here. Paste the rows from your sheet instead.";return}
+f.arrayBuffer().then(function(buf){var wb=XLSX.read(buf,{type:"array",cellDates:true});loadGrid(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:""}))})
+.catch(function(){$("b-err").textContent="That file could not be read. Save it as .xlsx or .csv, or paste the rows instead."});
+});
+$("b-check").addEventListener("click",function(){var t=$("b-paste").value;if(!t.trim()){$("b-err").textContent="Paste your rows first, or upload a file.";return}loadGrid(gridFromText(t))});
+$("b-copy").addEventListener("click",function(){var b=$("b-copy");try{navigator.clipboard.writeText(COLS.join("\t")).then(function(){b.textContent="Copied. Paste into row 1"},function(){$("b-tplnote").textContent="Copy did not work. Type the headings listed above into row 1."})}catch(e){$("b-tplnote").textContent="Copy did not work. Type the headings listed above into row 1."}});
+$("b-tpl").addEventListener("click",function(){
+var csv=COLS.join(",")+"\r\nAmoxicillin,500 mg,Capsules,120000,capsules,AX2291,09/2028,Ambient,10x10\r\n",name="pharmint-impact-stock-list.csv";
+function no(){$("b-tplnote").textContent="The download did not start. Use Copy column headings and paste them into row 1 of a new sheet."}
+if(!window.claude||!window.claude.use){try{var u=URL.createObjectURL(new Blob([csv],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();$("b-tplnote").textContent="Template saved. Replace the example row with your stock."}catch(e){no()}return}
+window.claude.use("downloads").then(function(d){if(!d)throw 0;return d.save({filename:name,data:csv}).catch(function(){return d.save({filename:name,data:new Blob([csv],{type:"text/csv"})})})}).then(function(){$("b-tplnote").textContent="Template saved. Replace the example row with your stock."},no);
+});
+function bulkText(base,c,rows){return ["CAREMINT – STOCK LIST ("+rows.length+" items)","From: "+base.org+" ("+base.orgType+")","Location: "+place(base),"Ships to: "+base.shipTo,"Freight: "+base.freight,"Contact: "+c.name+" · "+c.reach,"",COLS.join("\t")].concat(rows.map(function(o){return [o.product,o.strength,o.form,o.qty,o.unit,o.batchNo,fmtExp(o.exp),o.storage,o.pack].join("\t")})).join("\n")}
+function bulkFallback(base,c,rows,box,why){box.textContent="";var ta=h("textarea",{readonly:true,"aria-label":"Your stock list"});ta.value=bulkText(base,c,rows);var b=h("button",{class:"btn small",type:"button",text:"Copy list"});b.addEventListener("click",function(){try{navigator.clipboard.writeText(ta.value).then(function(){b.textContent="Copied"},function(){ta.select()})}catch(e){ta.select()}});box.append(h("strong",{text:why}),h("div",{text:"Send the list below to Pharmint on WhatsApp at +65 8057 1511 and we will list it for you."}),ta,h("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},b,h("a",{class:"btn small",href:"https://wa.me/6580571511",text:"Open WhatsApp"})))}
+$("form-bulk").addEventListener("submit",function(ev){
+ev.preventDefault();var f=ev.target,err=$("b-err"),box=$("b-done"),btn=$("b-submit");box.textContent="";
+var rows=B.rows.filter(function(o){return o.ok});
+if(!rows.length){err.textContent="Add your stock rows first: upload a file, or paste rows and press Check pasted rows.";return}
+if(!check(f,err,""))return;
+var base={org:val("b-org"),orgType:val("b-orgtype"),city:val("b-city"),country:val("b-country"),shipTo:val("b-shipto")||"Anywhere",freight:val("b-freight")},c={name:val("b-contact"),reach:val("b-reach")};
+if(!S.db||S.canWrite===false){bulkFallback(base,c,rows,box,"Your stock list is ready. Send it to Pharmint to finish.");return}
+var sub="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),done=0,at=new Date().toISOString(),p=Promise.resolve();
+btn.disabled=true;
+rows.forEach(function(o,i){p=p.then(function(){btn.textContent="Listing "+(i+1)+" of "+rows.length+"…";
+return S.db.collection("donations").doc().set(Object.assign({},base,{product:o.product,strength:o.strength,form:o.form,qty:o.qty,unit:o.unit,exp:o.exp,storage:o.storage,batchNo:o.batchNo,pack:o.pack,notes:"",status:"open",verified:false,at:at,sub:sub,by:S.uid||null})).then(function(){done++})})});
+p.then(function(){
+if(!S.uid)return false;var cd=S.db.doc("contacts/"+S.uid),one={};one[sub]=c;
+return cd.get().then(function(s){return s.exists?cd.update(one):cd.set(one)}).then(function(){return true},function(){return false});
+}).then(function(saved){
+f.reset();B.rows=[];$("b-result").hidden=true;box.textContent="";
+box.append(h("strong",{text:done+" item"+(done>1?"s":"")+" listed. "}),saved?"They show as Unverified until Pharmint has checked your company once for the whole list.":"Your contact details were not saved, so message Pharmint on WhatsApp at +65 8057 1511 to confirm the list.");
+setTab("don");
+},function(e){
+if(!done){if(e&&e.code==="invalid_argument")S.canWrite=false;bulkFallback(base,c,rows,box,"This preview could not save your list.")}
+else{box.textContent="";box.append(h("strong",{text:done+" of "+rows.length+" items were listed before saving stopped. "}),"Message Pharmint on WhatsApp at +65 8057 1511 with the rest.")}
+}).then(function(){btn.disabled=false;btn.textContent="List ready items"});
+});
+/* ---- recall report (donors) ---- */
+function nb(v){return str(v).trim().toUpperCase()}
+function recallText(r){return ["CAREMINT – RECALL REPORT","Company: "+r.org,"Batch: "+r.batch,r.product?"Medicine: "+r.product:"","Reason: "+r.reason,r.details?"Details: "+r.details:"","Contact: "+r.name+" · "+r.reach].filter(Boolean).join("\n")}
+function recallFallback(r,box,why){box.textContent="";var ta=h("textarea",{readonly:true,"aria-label":"Your recall report"});ta.value=recallText(r);var b=h("button",{class:"btn small",type:"button",text:"Copy report"});b.addEventListener("click",function(){try{navigator.clipboard.writeText(ta.value).then(function(){b.textContent="Copied"},function(){ta.select()})}catch(e){ta.select()}});box.append(h("strong",{text:why}),h("div",{text:"Tap Send on WhatsApp, or call +65 8057 1511. We act on recall reports within 48 hours."}),ta,h("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},b,h("a",{class:"btn small give",href:"https://wa.me/6580571511?text="+encodeURIComponent(ta.value),text:"Send on WhatsApp"})))}
+$("form-recall").addEventListener("submit",function(ev){
+ev.preventDefault();var f=ev.target,err=$("k-err"),box=$("k-done");box.textContent="";err.textContent="";
+if(!f.checkValidity()){var bad=f.querySelector(":invalid");err.textContent="Fill in every required field.";if(bad)bad.focus();return}
+var r={org:val("k-org"),batch:val("k-batch"),product:val("k-product"),reason:val("k-reason"),details:val("k-details"),name:val("k-contact"),reach:val("k-reach"),at:new Date().toISOString(),closed:false};
+if(!S.db||!S.uid||S.canWrite===false){recallFallback(r,box,"Your recall report is ready. Send it to Pharmint now.");return}
+var rid="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),cd=S.db.doc("recalls/"+S.uid),one={};one[rid]=r;
+cd.get().then(function(s){return s.exists?cd.update(one):cd.set(one)}).then(function(){
+var hit=S.don.filter(function(d){return open(d)&&d.batchNo&&nb(d.batchNo)===nb(r.batch)}),p=Promise.resolve();
+hit.forEach(function(d){p=p.then(function(){return S.db.doc("donations/"+d.id).update({status:"hold"}).catch(function(){})})});
+f.reset();box.textContent="";box.append(h("strong",{text:"Pharmint has your recall report for batch "+r.batch+". "}),"We will trace where it went and contact you on the details you gave."+(hit.length?" "+hit.length+" open listing"+(hit.length>1?"s":"")+" with this batch "+(hit.length>1?"are":"is")+" now on hold.":""));
+}).catch(function(){recallFallback(r,box,"This preview could not save your report.")});
+});
+function rows(snap){return snap.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o}).sort(function(a,b){return str(b.at)<str(a.at)?-1:1})}
+var LISTINGS={req:[],don:[]}; /* verified listings, added by Pharmint */
+function start(){
+S.req=LISTINGS.req;S.don=LISTINGS.don;S.got.req=S.got.don=true;$("board-note").textContent="";render();
+}
+render();start();
+})();
+</script>
+</body>
+</html>
