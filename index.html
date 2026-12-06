@@ -309,8 +309,8 @@ footer span{max-width:44ch}
 <div class="f t"><label for="d-form">Form</label><select id="d-form"><option>Tablets</option><option>Capsules</option><option>Injection</option><option>Syrup or suspension</option><option>Sachets</option><option>Inhaler</option><option>Cream or ointment</option><option>Device or consumable</option><option>Other</option></select></div>
 <div class="f t"><label for="d-qty">Quantity</label><input id="d-qty" type="number" min="1" step="1" required inputmode="numeric"></div>
 <div class="f t"><label for="d-unit">Unit</label><select id="d-unit"><option>tablets</option><option>capsules</option><option>vials</option><option>bottles</option><option>sachets</option><option>packs</option><option>cartons</option><option>units</option></select></div>
-<div class="f t"><label for="d-exp">Batch expiry</label><input id="d-exp" type="month" required placeholder="MM/YYYY"><small>Month and year, like 09/2028. 12 months or more is preferred</small></div>
-<div class="f t"><label for="d-batch">Batch number</label><input id="d-batch" required maxlength="40" placeholder="As printed on the pack"></div>
+<div class="f t"><label for="d-exp">Batch expiry</label><input id="d-exp" type="month" required><small>12 months or more is preferred</small></div>
+<div class="f t"><label for="d-batch">Batch number</label><input id="d-batch" maxlength="40" placeholder="As printed on the pack"></div>
 <div class="f t"><label for="d-storage">Storage</label><select id="d-storage"><option>Ambient, below 30°C</option><option>Cool, 8–15°C</option><option>Cold chain, 2–8°C</option></select></div>
 <div class="f t"><label for="d-freight">Freight</label><select id="d-freight"><option>We pay freight</option><option>Recipient collects or pays</option><option>Need Pharmint's help with freight</option></select></div>
 </fieldset>
@@ -555,7 +555,7 @@ function val(id){return $(id).value.trim()}
 function summary(kind,d,c){
 var L=[kind==="don"?"CAREMINT – DONATION OFFER":"CAREMINT – REQUEST"];
 L.push("Product: "+title(d),"Quantity: "+num(d.qty)+" "+d.unit);
-if(kind==="don")L.push("Batch: "+str(d.batchNo),"Expiry: "+fmtExp(d.exp),"Storage: "+d.storage,"Freight: "+d.freight,"Ships to: "+(d.shipTo||"Anywhere"),"From: "+d.org+" ("+d.orgType+")");
+if(kind==="don")L.push("Batch: "+(str(d.batchNo)||"not given"),"Expiry: "+fmtExp(d.exp),"Storage: "+d.storage,"Freight: "+d.freight,"Ships to: "+(d.shipTo||"Anywhere"),"From: "+d.org+" ("+d.orgType+")");
 else L.push("Urgency: "+(URG[d.urgency]||URG.soon)[0],"From: "+d.org+" ("+d.requesterType+")");
 L.push("Location: "+place(d));if(d.refText)L.push("Reference: "+d.refText);if(d.notes)L.push("Notes: "+d.notes);
 L.push("Contact: "+c.name+" · "+c.reach);return L.join("\n");
